@@ -29,18 +29,19 @@ h2{font-size:clamp(76px,13vw,208px)}
 .phone img{width:100%;border-radius:clamp(18px,1.9vw,28px)}
 
 /* Первый экран */
-.hero{background:var(--cop);overflow:clip}
+.hero{background:var(--cop);overflow:clip;--rest:345px;--pitch:min(29em,42cqi);--win:min(45cqi + .9*var(--pad),85cqi + .7*var(--pad) - var(--pitch) - 40px)}
 .hero .wrap{position:relative;container-type:inline-size;min-height:min(100svh,1080px);display:flex;flex-direction:column}
 nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);padding-block:18px;font-weight:500}
 nav .who{margin-right:auto}
 nav a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 80%/0 2px no-repeat;transition:background-size .25s}
 nav a:hover{background-size:100% 2px}
-h1{font-size:min(calc(100cqi / 4.27),35svh);line-height:.87;padding-top:.1em;margin-left:-.02em}
+/* --rest: высота всего, кроме имени; так первый экран целиком влезает в окно */
+h1{font-size:min(calc(100cqi / 4.27),max(84px,calc((100svh - var(--rest)) / 1.84)));line-height:.87;padding-top:.1em;margin-left:-.02em}
 h1 span{display:block}
-.pitch{position:relative;z-index:3;width:min(29em,42%);margin-top:auto;padding-block:20px 40px}
+.pitch{position:relative;z-index:3;width:var(--pitch);margin-top:auto;padding-block:20px 40px}
 .pitch p{font-size:clamp(18px,1.45vw,22px);line-height:1.42;margin-bottom:24px;text-wrap:pretty}
 .stage{position:absolute;inset:0;pointer-events:none;--x:0;--y:0}
-.stage .window{position:absolute;right:15%;bottom:-19%;width:45%;border-radius:12px;overflow:hidden;box-shadow:0 34px 60px -20px #0c252cb0;transform:translate(calc(var(--x)*-10px),calc(var(--y)*-6px)) rotate(-4deg)}
+.stage .window{position:absolute;right:15%;top:max(100% - .38*var(--win),100% - var(--rest) + 45px);width:var(--win);border-radius:12px;overflow:hidden;box-shadow:0 34px 60px -20px #0c252cb0;transform:translate(calc(var(--x)*-10px),calc(var(--y)*-6px)) rotate(-4deg)}
 .stage .phone{position:absolute;right:var(--pad);bottom:-7%;width:min(20%,300px);transform:translate(calc(var(--x)*14px),calc(var(--y)*10px)) rotate(5deg)}
 
 /* Profi Print */
@@ -117,6 +118,18 @@ dt{font-weight:600}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+@media (max-width:1130px){
+  .hero{--rest:410px}
+}
+@media (min-width:761px) and (max-height:780px){
+  .hero{--rest:285px}
+  nav{padding-block:10px}
+  .pitch{padding-block:16px 28px}
+  .pitch p{font-size:18px;margin-bottom:18px}
+}
+@media (min-width:761px) and (max-width:1130px) and (max-height:780px){
+  .hero{--rest:370px}
+}
 @media (max-width:1000px){
   .kontakty .wrap:first-child{grid-template-columns:minmax(0,1fr)}
   .card{justify-self:center;margin-block:12px}
