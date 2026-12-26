@@ -6,7 +6,10 @@ const narrow = matchMedia('(max-width: 760px)');
 if (!navigator.connection?.saveData) start().catch(() => canvas.remove());
 
 async function start() {
+  // Сначала вся страница, потом тяжёлая 3D-библиотека: на медленной сети текст не ждёт
+  if (document.readyState !== 'complete') await new Promise(done => addEventListener('load', done, { once: true }));
   const THREE = await import('./lib/three.module.min.js');
+  const picture = new THREE.TextureLoader().loadAsync('img/safario-kr.webp');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
@@ -23,7 +26,7 @@ async function start() {
   frame.position.z = 0.0915; phone.add(frame);
   const face = new THREE.ShapeGeometry(plate(W, H, 0.21), 24), p = face.attributes.position;
   for (let i = 0; i < p.count; i++) face.attributes.uv.setXY(i, p.getX(i) / W + 0.5, p.getY(i) / H + 0.5);
-  const map = await new THREE.TextureLoader().loadAsync('img/safario-kr.webp');
+  const map = await picture;
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const screen = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map, toneMapped: false }));
   screen.position.z = 0.093; phone.add(screen);
@@ -69,6 +72,8 @@ async function start() {
     if (!id) pose(0);
   };
   size();
+  await renderer.compileAsync(scene, camera);
+  canvas.addEventListener('webglcontextlost', () => { seen = false; document.querySelector('.hero').classList.remove('live'); });
   const resize = new ResizeObserver(size); resize.observe(canvas);
   if (!calm) {
     const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !id) { last = performance.now(); id = requestAnimationFrame(tick); } });
