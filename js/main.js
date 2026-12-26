@@ -21,13 +21,6 @@
       card.style.setProperty('--ry', '0deg');
       card.style.setProperty('--rx', '0deg');
     });
-
-    // Первый экран: окно и телефон чуть сдвигаются за мышью
-    const hero = document.querySelector('.hero'), stage = document.querySelector('.stage');
-    hero.addEventListener('pointermove', e => {
-      stage.style.setProperty('--x', (e.clientX / innerWidth - 0.5).toFixed(3));
-      stage.style.setProperty('--y', (e.clientY / innerHeight - 0.5).toFixed(3));
-    });
   }
 
   // Ряд телефонов: стрелки на клавиатуре
