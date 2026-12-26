@@ -1,5 +1,5 @@
 // Первый экран: 3D-телефон в дыму. Пока библиотека грузится, на его месте стоит картинка img/phone.webp.
-const canvas = document.querySelector('.hero canvas');
+const canvas = document.querySelector('.hero canvas'), still = document.querySelector('.still');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = matchMedia('(max-width: 760px)');
 
@@ -62,13 +62,14 @@ async function start() {
     id = seen ? requestAnimationFrame(tick) : 0;
   };
   const size = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight, small = narrow.matches, tall = !small && w / h < 1.1, far = small ? 12.4 : 9.6;
+    const w = canvas.clientWidth, h = canvas.clientHeight, far = 9.6;
     if (!w || !h) return;
     renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.position.set(0, 0, far); camera.updateProjectionMatrix();
-    const view = Math.tan(14 * Math.PI / 180) * far * 2 * w / h;
-    all.position.set(view * (small ? 0.06 : 0.068), small ? 0.02 : tall ? 0.45 : -0.05, 0);
-    all.scale.setScalar(small ? 0.88 : tall ? 0.6 : Math.min(1.06, w / h * 0.56));
+    // 3D-телефон встаёт ровно туда, где стоит картинка: место и размер задаёт только CSS
+    const at = still.getBoundingClientRect(), box = canvas.getBoundingClientRect(), unit = Math.tan(14 * Math.PI / 180) * far * 2 / h, k = at.height * unit / 4.787;
+    all.position.set((at.left + at.width / 2 - box.left - w / 2) * unit, (box.top + h / 2 - at.top - at.height / 2) * unit - 0.05 * k, 0);
+    all.scale.setScalar(1.06 * k);
     if (!id) pose(0);
   };
   size();
