@@ -9,7 +9,7 @@ async function start() {
   // Сначала вся страница, потом тяжёлая 3D-библиотека: на медленной сети текст не ждёт
   if (document.readyState !== 'complete') await new Promise(done => addEventListener('load', done, { once: true }));
   const THREE = await import('./lib/three.module.min.js');
-  const picture = new THREE.TextureLoader().loadAsync('img/safario-kr.webp');
+  const picture = new THREE.TextureLoader().loadAsync('img/safario-night.webp');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
@@ -40,7 +40,7 @@ async function start() {
   const back = smoke(-1.4, 1, 11, 7), fore = smoke(1.1, 0.95, 8, 3.4);
   fore.position.y = -1.95;
   const all = new THREE.Group(); all.add(back, phone, fore); scene.add(all);
-  const rim = new THREE.DirectionalLight(0xffffff, 4); rim.position.set(4, 3, -2); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xff9a55, 7); rim.position.set(4, 3, -2); scene.add(rim);
 
   // Кадр
   const mouse = { x: 0, y: 0 }, look = { x: 0, y: 0 };
@@ -94,8 +94,8 @@ async function start() {
   // Светящиеся панели, которые отражаются в металле
   function studio() {
     const room = new THREE.Scene(); room.background = new THREE.Color(0x050607);
-    for (const [x, y, z, w, h, power] of [[-5, 3, -2, 1.2, 9, 9], [5, 2, -3, 1.6, 9, 12], [0, 7, 1, 6, 2, 5], [-3, -1, 7, 2, 5, 0.5]]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power, power), side: THREE.DoubleSide }));
+    for (const [x, y, z, w, h, ...light] of [[-5, 3, -2, 1.2, 9, 7.7, 7.2, 9.9], [5, 2, -3, 1.6, 9, 16, 8, 3.9], [0, 7, 1, 6, 2, 5.2, 4.9, 4.5], [-3, -1, 7, 2, 5, 0.5, 0.4, 0.4]]) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...light), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
     }
     const maker = new THREE.PMREMGenerator(renderer), light = maker.fromScene(room, 0.01).texture;
@@ -114,7 +114,10 @@ async function start() {
         void main(){
           vec2 p=u*vec2(4.2,3.),q=vec2(fbm(p+t*.04),fbm(p+vec2(5.2,1.3)-t*.03));
           float f=fbm(p+q*2.4+vec2(t*.03,-t*.05)),edge=smoothstep(1.,.15,length((u-.5)*vec2(2.,2.1)));
-          gl_FragColor=vec4(vec3(.35+.75*f*f),smoothstep(.3,.8,f)*edge*power);
+          // Сверху ночной фиолетовый, снизу закат
+          float k=smoothstep(.78,.2,u.y+(q.x-.5)*.55-(u.x-.5)*.35);
+          vec3 c=mix(vec3(.50,.40,.72),mix(vec3(1.12,.48,.46),vec3(1.38,.64,.24),smoothstep(.45,1.,k)),k);
+          gl_FragColor=vec4(c*(.34+1.05*f*f),smoothstep(.3,.8,f)*edge*power);
         }`,
     });
     const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); s.position.z = z;
