@@ -2,18 +2,20 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Визитка: нажатие переворачивает, мышь наклоняет
-  const card = document.getElementById('card');
-  card.addEventListener('click', () => {
+  // Визитка: кнопка переворачивает на QR-код, мышь слегка наклоняет
+  const card = document.getElementById('card'), [front, back] = card.querySelectorAll('.side');
+  card.querySelectorAll('.turn').forEach(b => b.addEventListener('click', () => {
     card.classList.remove('live');
-    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
-  });
+    const qr = card.classList.toggle('turned');
+    front.inert = qr; back.inert = !qr;
+    (qr ? back : front).querySelector('.turn').focus({ preventScroll: true });
+  }));
   if (mouse && !calm) {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--ry', `${x * 22}deg`);
-      card.style.setProperty('--rx', `${y * -18}deg`);
+      card.style.setProperty('--ry', `${x * 12}deg`);
+      card.style.setProperty('--rx', `${y * -10}deg`);
     });
     card.addEventListener('transitionend', () => card.matches(':hover') && card.classList.add('live'));
     card.addEventListener('pointerleave', () => {
