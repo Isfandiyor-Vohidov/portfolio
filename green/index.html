@@ -19,26 +19,38 @@
 <meta property="og:title" content="Исфандиёр Вохидов, веб-разработчик">
 <meta property="og:description" content="Сайты и приложения, которые уже работают: Profi Print и Safario.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="manifest" href="../img/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="VOHIDOV">
 <link rel="preload" href="../fonts/sofia-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../css/swap.css">
+<link rel="stylesheet" href="../css/bar.css">
 <script>if(localStorage.theme==='night')document.documentElement.dataset.theme='night'</script>
 </head>
 <body id="top">
+<script src="../js/swap.js" data-here="green"></script>
 
 <header class="bar">
-  <a class="logo" href="#top" aria-label="VOHIDOV, наверх"><svg class="mark" viewBox="0 0 27 22" aria-hidden="true"><path class="lite" d="M1.300 0h5.100c.5 0 .9.3 1.100.7l6.300 12.500-3.700 7.300L.2 1.700C-.2.900.4 0 1.300 0z"/><path class="deep" d="M20.600 0h5.100c.9 0 1.500.9 1.100 1.700l-8.300 16.400-4-5.200L19.500.7c.2-.4.6-.7 1.100-.7zM14 14l3.900 5.100-1.100 2.200c-.2.400-.6.700-1.100.7h-4.900c-.4 0-.7-.4-.5-.8z"/></svg>VOHIDOV</a>
-  <nav aria-label="Разделы">
-    <a href="#proekty">Проекты</a>
-    <a href="#uslugi">Услуги</a>
-    <a href="#obo-mne">Обо мне</a>
-    <a href="#kontakty">Контакты</a>
-  </nav>
-  <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+  <a class="logo" href="#top" aria-label="VOHIDOV, наверх"><svg class="mark" viewBox="0 0 27 22" aria-hidden="true"><linearGradient id="bar-a" class="mark-a" x2=".7" y2="1"><stop/><stop offset="1"/></linearGradient><linearGradient id="bar-b" class="mark-b" x1="1" x2=".3" y2="1"><stop/><stop offset="1"/></linearGradient><path fill="url(#bar-a)" d="M1.300 0h5.100c.5 0 .9.3 1.100.7l6.300 12.500-3.700 7.300L.2 1.700C-.2.900.4 0 1.300 0z"/><path fill="url(#bar-b)" d="M20.600 0h5.100c.9 0 1.500.9 1.100 1.700l-8.300 16.400-4-5.200L19.500.7c.2-.4.6-.7 1.100-.7zM14 14l3.900 5.100-1.100 2.200c-.2.400-.6.700-1.100.7h-4.900c-.4 0-.7-.4-.5-.8z"/></svg>VOHIDOV</a>
+  <div class="menu" id="menu">
+    <nav aria-label="Разделы">
+      <a href="#proekty">Проекты</a>
+      <a href="#uslugi">Услуги</a>
+      <a href="#obo-mne">Обо мне</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="tools">
+      <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+      <button class="sun" type="button" aria-pressed="false" aria-label="Ночной режим" title="Ночной режим"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.200M12 19.800V22M2 12h2.200M19.800 12H22M4.930 4.930l1.560 1.560M17.510 17.510l1.560 1.560M19.070 4.930l-1.560 1.560M6.490 17.510l-1.560 1.560"/><path class="moon" d="M20 14.600A8.400 8.400 0 0 1 9.400 4a8.400 8.400 0 1 0 10.600 10.600z"/></svg></button>
+      <a class="other" href="../" aria-label="Закатная версия" title="Закатная версия"><i></i><span>Закатная версия</span></a>
+    </div>
+  </div>
+  <a class="btn deep" href="https://t.me/Vohidov_I" aria-label="Написать в Telegram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 2.700 2.600 10.200c-.9.360-.87 1.620.05 1.920l4.950 1.600L18.200 6.400 10.200 14.700l-.35 4.900c0 .85 1 1.260 1.600.66l2.500-2.540 4.300 3.200c.62.46 1.500.13 1.670-.62l3.050-16.300c.18-.9-.6-1.640-1.370-1.300z"/></svg><span>Telegram</span></a>
   <a class="other" href="../" aria-label="Закатная версия" title="Закатная версия"><i></i><span>Закатная версия</span></a>
-  <button class="sun" type="button" aria-pressed="false" aria-label="Ночной режим" title="Ночной режим"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.200M12 19.800V22M2 12h2.200M19.800 12H22M4.930 4.930l1.560 1.560M17.510 17.510l1.560 1.560M19.070 4.930l-1.560 1.560M6.490 17.510l-1.560 1.560"/><path class="moon" d="M20 14.600A8.400 8.400 0 0 1 9.400 4a8.400 8.400 0 1 0 10.600 10.600z"/></svg></button>
-  <a class="btn deep" href="https://t.me/Vohidov_I"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 2.700 2.600 10.200c-.9.360-.87 1.620.05 1.920l4.950 1.600L18.200 6.400 10.200 14.700l-.35 4.900c0 .85 1 1.260 1.600.66l2.500-2.540 4.300 3.200c.62.46 1.500.13 1.670-.62l3.050-16.300c.18-.9-.6-1.640-1.370-1.300z"/></svg><span>Telegram</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-names="Открыть меню|Закрыть меню"><i></i><i></i></button>
 </header>
 
 <section class="hero">
@@ -196,8 +208,8 @@
 
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
-    <linearGradient id="lite" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a5e63c"/><stop offset="1" stop-color="#5fc12f"/></linearGradient>
-    <linearGradient id="deep" x1="1" y1="0" x2=".3" y2="1"><stop stop-color="#0a5a12"/><stop offset="1" stop-color="#0f7d1c"/></linearGradient>
+    <linearGradient id="lite" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffb27a"/><stop offset="1" stop-color="#e0512f"/></linearGradient>
+    <linearGradient id="deep" x1="1" y1="0" x2=".3" y2="1"><stop stop-color="#86e34a"/><stop offset="1" stop-color="#128a24"/></linearGradient>
     <linearGradient id="g-far" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="#cfe9c0" stop-opacity=".62"/><stop offset=".7" stop-color="#e3f1da" stop-opacity=".25"/><stop offset="1" stop-color="#e3f1da" stop-opacity="0"/></linearGradient>
     <linearGradient id="g-mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#b7e39b" stop-opacity=".75"/><stop offset=".55" stop-color="#d6efc6" stop-opacity=".3"/><stop offset="1" stop-color="#d6efc6" stop-opacity="0"/></linearGradient>
     <linearGradient id="g-rim" gradientUnits="userSpaceOnUse" x1="0" y1="372" x2="0" y2="672"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -207,6 +219,7 @@
   </defs>
 </svg>
 
+<script src="../js/bar.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

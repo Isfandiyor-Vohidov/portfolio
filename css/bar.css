@@ -1,0 +1,61 @@
+/* Шапка, общая для обеих версий. Широкий экран: всё в одну строку. Узкий: логотип, Telegram и бургер с меню на весь экран.
+   Цвета приходят из style.css версии: --fg --dim --hot --menu */
+/* Логотип: слева закатная половина, справа зелёная */
+:root{--mark-a1:#ffb27a; --mark-a2:#e0512f; --mark-b1:#86e34a; --mark-b2:#128a24;}
+.bar{--h:var(--bar);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:var(--h);margin-bottom:calc(var(--h)*-1);padding-inline:var(--bar-pad);color:var(--fg)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 76%,#0000);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 10%,#0000);opacity:0}
+.bar a{text-decoration:none}
+.logo{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:21px;letter-spacing:.005em}
+.logo .mark{flex:none;width:34px;height:28px;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .mark{scale:1.1}
+.mark-a stop{stop-color:var(--mark-a1)} .mark-a stop+stop{stop-color:var(--mark-a2)}
+.mark-b stop{stop-color:var(--mark-b1)} .mark-b stop+stop{stop-color:var(--mark-b2)}
+.menu{display:flex;align-items:center;flex:1}
+.menu nav{display:flex;gap:clamp(16px,2.6vw,38px);margin-inline:auto;font-weight:500}
+.menu nav a,.lang{position:relative;padding-block:8px}
+.menu nav a::after{content:"";position:absolute;inset:auto 0 3px;height:2px;border-radius:2px;background:var(--hot);scale:0 1;transform-origin:0 50%;transition:scale .3s}
+.menu nav a:hover::after{scale:1 1}
+.tools{display:flex;align-items:center;gap:14px}
+.lang{font-weight:600;color:var(--dim);padding-inline:6px}
+.lang:hover{color:var(--fg)}
+.bar>.btn{flex:none;min-height:46px;padding-inline:20px;font-size:16px}
+.bar .other{font-size:16px;min-height:46px;padding-inline:12px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 30%,#0000);transition:background-color .2s}
+.bar .other:hover{background:color-mix(in srgb,var(--fg) 8%,#0000);transform:none}
+.menu .other,.burger{display:none}
+@media (max-width:1240px){.bar>.other{width:46px;padding:0;justify-content:center} .bar>.other span{display:none}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.bar::before{animation:solid linear both;animation-timeline:scroll();animation-range:20px 160px}}}
+@supports not (animation-timeline:view()){.bar::before{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bar::before{opacity:1}}
+@keyframes solid{to{opacity:1}}
+
+@media (max-width:1000px){
+  .bar{gap:10px}
+  .bar>.logo,.bar>.btn,.burger{position:relative;z-index:2}
+  .bar>.logo{margin-right:auto}
+  .bar>.other{display:none}
+  .burger{all:unset;box-sizing:border-box;position:relative;z-index:2;cursor:pointer;flex:none;display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 30%,#0000);-webkit-tap-highlight-color:#0000}
+  .burger:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  .burger i{position:absolute;left:14px;top:22px;width:18px;height:2px;border-radius:2px;background:currentColor;transition:translate .3s,rotate .3s,width .3s}
+  .burger i:first-child{translate:0 -3.5px} .burger i:last-child{translate:0 3.5px;width:12px}
+  .menu-open .burger i{translate:0 0;width:18px;rotate:45deg} .menu-open .burger i:last-child{rotate:-45deg}
+
+  /* Меню раскрывается кругом от бургера, как и переход между версиями */
+  .menu{--at:calc(100% - var(--bar-pad) - 23px) calc(var(--h)/2);position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;gap:24px;padding:calc(var(--h) + clamp(12px,5svh,56px)) var(--bar-pad) max(24px,env(safe-area-inset-bottom));background:var(--menu);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;visibility:hidden;clip-path:circle(0 at var(--at));transition:clip-path .5s cubic-bezier(.5,0,.2,1),visibility 0s .5s}
+  .menu::-webkit-scrollbar{display:none}
+  .menu-open .menu{visibility:visible;clip-path:circle(150vmax at var(--at));transition-delay:0s}
+  .menu nav{flex-direction:column;gap:clamp(2px,1.2svh,12px);margin:auto 0}
+  .menu nav a{width:max-content;max-width:100%;padding-block:4px;font:900 clamp(44px,min(17.5vw,12.5svh),112px)/.96 var(--big);text-transform:uppercase;letter-spacing:-.005em}
+  .menu nav a::after{height:4px;bottom:0}
+  .menu nav a,.menu .tools{opacity:0;translate:0 34px;transition:opacity .2s,translate 0s .3s}
+  .menu-open .menu nav a,.menu-open .menu .tools{opacity:1;translate:0 0;transition:opacity .4s calc(.14s + var(--i,4)*.055s),translate .6s cubic-bezier(.2,.8,.2,1) calc(.14s + var(--i,4)*.055s)}
+  .menu nav a:nth-child(1){--i:0} .menu nav a:nth-child(2){--i:1} .menu nav a:nth-child(3){--i:2} .menu nav a:nth-child(4){--i:3}
+  .tools{gap:10px;padding-top:18px;border-top:1.5px solid color-mix(in srgb,var(--fg) 16%,#0000)}
+  .menu .other{display:inline-flex;margin-right:auto;min-height:50px;width:auto;padding-inline:14px 20px}
+  .tools .lang,.tools button{display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 30%,#0000)}
+  .tools .other{order:-1}
+  .menu-open{overflow:hidden}
+}
+@media (max-width:560px){.bar>.btn{width:46px;padding:0;justify-content:center} .bar>.btn span{display:none} .bar>.btn svg{margin:0}}
+/* Телефон набок: пункты в два столбца, чтобы меню поместилось целиком */
+@media (max-width:1000px) and (max-height:480px){.menu{gap:12px;padding-block:calc(var(--h) + 4px) 14px} .menu nav{display:grid;grid-template-columns:max-content max-content;gap:2px 56px} .menu nav a{font-size:clamp(36px,14svh,60px)} .tools{padding-top:12px}}
+@media (max-width:350px){.tools{gap:7px} .menu .other{gap:7px;padding-inline:11px 13px;font-size:15px}}

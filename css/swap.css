@@ -1,0 +1,19 @@
+/* Экран перехода между версиями, общий для обеих */
+.swap{--sheet:#f4f5fa;position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--sheet);contain:strict}
+.swap.green.dark{--sheet:#070b11}
+.swap.sunset{--sheet:#fdf5ed}
+.swap.sunset.dark{--sheet:#08070c}
+.swap svg{width:clamp(132px,15vw,216px);height:auto;overflow:visible}
+.swap path{fill:url(#swap-b);stroke:url(#swap-b);stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+.swap path:nth-of-type(1){fill:url(#swap-a);stroke:url(#swap-a)}
+#swap-a stop{stop-color:var(--mark-a1)} #swap-a stop+stop{stop-color:var(--mark-a2)}
+#swap-b stop{stop-color:var(--mark-b1)} #swap-b stop+stop{stop-color:var(--mark-b2)}
+.swap.draw{animation:swap-open .6s cubic-bezier(.5,0,.2,1) both}
+.swap.draw path{stroke-dasharray:1 1.1;animation:swap-line .62s cubic-bezier(.5,0,.3,1) .26s both,swap-fill .3s ease-out .86s both}
+.swap.draw path:nth-of-type(2){animation-delay:.36s,.9s}
+.swap.draw path:nth-of-type(3){animation-delay:.5s,.94s}
+.swap.leave{opacity:0;transition:opacity .5s ease-in-out;pointer-events:none}
+.swap.leave svg{scale:1.22;transition:scale .55s cubic-bezier(.4,0,.6,1)}
+@keyframes swap-open{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+@keyframes swap-line{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+@keyframes swap-fill{from{fill-opacity:0}to{fill-opacity:1}}

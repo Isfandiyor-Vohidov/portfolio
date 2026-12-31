@@ -16,10 +16,13 @@
   --high:0 2px 3px #1f245014,8px 26px 44px -16px #1f24503d,22px 70px 110px -40px #1f245059;
   /* На широком экране содержимое подходит ближе к левому краю */
   --max:clamp(1420px,93vw,1800px);
+  --bar:88px; --bar-pad:max(var(--pad),(100vw - var(--max))/2 + var(--pad)); --fg:var(--ink); --dim:var(--soft); --hot:var(--green);
+  --menu:radial-gradient(90% 46% at 100% 100%,#bdeea6,#bdeea600),radial-gradient(80% 50% at 0 20%,#fff,#fff0),#f3f4f9;
   --pad:clamp(18px,5.2vw,76px); --gap:clamp(76px,9.4vw,140px);
 }
 [data-theme=night]{
   color-scheme:dark;
+  --menu:radial-gradient(90% 46% at 100% 100%,#0d5a3acc,#0d5a3a00),radial-gradient(90% 60% at 0 40%,#0b2438,#0b243800),#070b11;
   --bg:#070b11; --ink:#eef4f1; --soft:#a3b0b3; --line:#2b3b43; --go:#6fdc57;
   --tile:linear-gradient(118deg,#121c23,#0d151b 60%,#0b1217); --edge:#1f2d34; --glass:#16222ab8; --rim:#ffffff1c;
   --deep:linear-gradient(120deg,#0c6f12,#138524); --green:linear-gradient(100deg,#3ecb4a,#7be24a 55%,#c8f560);
@@ -55,23 +58,14 @@ a:hover>.arrow,a:hover>.go .arrow{translate:5px 0}
 .btn.deep{background:var(--deep);color:#fff;box-shadow:inset 0 1px 0 #ffffff38,0 12px 22px -12px #0b650a99}
 .btn.glass{background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim),var(--low)}
 
-/* Шапка: прозрачная сверху, при прокрутке становится матовым стеклом */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:88px;margin-bottom:-88px;padding-inline:max(var(--pad),(100vw - var(--max))/2 + var(--pad))}
-.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 72%,#0000);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 60%,#0000),0 18px 34px -26px #1f245059;opacity:0}
-.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:.005em}
-.logo .mark{width:34px;height:28px;filter:drop-shadow(0 3px 3px #0b650a40)}
-nav{display:flex;gap:clamp(16px,2.6vw,38px);margin-inline:auto;font-weight:500}
-nav a,.lang,.more{position:relative;padding-block:8px}
-nav a::after,.more::after{content:"";position:absolute;inset:auto 0 3px;height:2px;border-radius:2px;background:var(--green);scale:0 1;transform-origin:0 50%;transition:scale .3s}
-nav a:hover::after,.more:hover::after{scale:1 1}
-.lang{font-weight:600;color:var(--soft);padding-inline:6px}
-.lang:hover{color:var(--ink)}
+.more{position:relative;padding-block:8px}
+.more::after{content:"";position:absolute;inset:auto 0 3px;height:2px;border-radius:2px;background:var(--green);scale:0 1;transform-origin:0 50%;transition:scale .3s}
+.more:hover::after{scale:1 1}
 .sun{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;transition:background-color .2s,rotate .5s cubic-bezier(.3,1.4,.5,1)}
 .sun:hover{background:var(--glass);rotate:30deg}
 .sun .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .sun .moon,[data-theme=night] .sun :not(.moon,svg){display:none}
 [data-theme=night] .sun .moon{display:block;fill:currentColor;stroke:none}
-.bar .btn{min-height:48px;padding-inline:22px}
 
 /* Первый экран */
 .hero{--h:clamp(600px,min(53.5vw,100svh - 26px),940px);--w:min(63vw,(var(--h) - 34px)*1.37);position:relative;z-index:1;height:var(--h);display:grid;align-items:center;isolation:isolate;overflow-x:clip}
@@ -241,7 +235,6 @@ dd{font-weight:600}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     .arcs{animation:sink linear both;animation-timeline:scroll();animation-range:0px 100vh}
-    .bar::before{animation:solid linear both;animation-timeline:scroll();animation-range:20px 160px}
     .window{transform-origin:50% 100%;animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
     .trio figure{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
     .trio figure:nth-child(2){--d:64px} .trio figure:nth-child(3){--d:112px}
@@ -251,12 +244,10 @@ dd{font-weight:600}
   }
 }
 @keyframes sink{to{transform:translateY(calc(var(--s)*100vh))}}
-@keyframes solid{to{opacity:1}}
 @keyframes rise{from{transform:perspective(1500px) rotateX(26deg) scale(.93)}}
 @keyframes drift{from{translate:0 var(--d,24px)}to{translate:0 calc(var(--d,24px)*-1)}}
 @keyframes climb{from{translate:0 calc(var(--d)*1px + var(--down)*var(--k,1))}}
 @keyframes lift{from{translate:0 26px;scale:.94}}
-@supports not (animation-timeline:view()){.bar::before{opacity:1}}
 
 /* Смена дня и ночи: круг расходится от солнца */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -273,14 +264,8 @@ dd{font-weight:600}
   .nums{grid-template-columns:1fr 1fr}
 }
 @media (max-width:960px){
-  html{scroll-padding-top:132px}
-  .bar{flex-wrap:wrap;height:auto;padding-block:10px 0;margin-bottom:-102px;gap:8px;row-gap:0}
-  .logo{margin-right:auto;min-height:44px}
-  .bar nav a,.lang{padding-block:11px}
-  .bar nav{order:9;width:100%;margin:0;justify-content:space-between;gap:8px;font-size:15px}
-  .bar .btn{min-height:44px;padding-inline:16px;font-size:16px}
-  .sun{width:44px;height:44px}
-  .hero{height:auto;--w:min(128vw,1040px);padding-top:114px;overflow-x:clip}
+  html{scroll-padding-top:84px}
+  .hero{height:auto;--w:min(128vw,1040px);padding-top:80px;overflow-x:clip}
   .hero>.wrap{padding-top:0}
   h1,:lang(en) h1{font-size:clamp(42px,13.6vw,124px)}
   .hero .lead{max-width:30em}
@@ -300,9 +285,6 @@ dd{font-weight:600}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .logo{font-size:19px}
-  .bar .deep span{display:none}
-  .bar .btn{width:44px;padding:0}
   .head{flex-wrap:wrap}
   .rule{min-width:40px}
   .hero .btn{padding-inline:22px}
@@ -322,15 +304,13 @@ dd{font-weight:600}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}
-  .bar::before{opacity:1}
 }
 @media print{.desk,.sky,.arcs{display:none}}
 
-/* Переход к закатной версии: на компьютере в шапке, на телефоне под заголовком */
+/* Переход к закатной версии: в шапке и меню, на телефоне ещё и под заголовком */
 .other{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;white-space:nowrap}
 .other i{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(160deg,#2a1440 12%,#a8385c 46%,#ff8a3d 72%,#ffd08a);box-shadow:0 0 0 2px var(--glass),0 0 0 3px var(--edge),var(--low);transition:rotate .5s,scale .25s}
 .other:hover i{rotate:90deg;scale:1.12}
-.bar .other{font-size:16px;padding-inline:8px}
 .hero .other{display:none}
-@media (max-width:1240px){.bar .other span{display:none}}
-@media (max-width:960px){.bar .other{display:none} .hero .other{display:inline-flex}}
+@media (max-width:960px){.hero .other{display:inline-flex}}
+@media (max-width:1000px){:root{--bar:66px}}
