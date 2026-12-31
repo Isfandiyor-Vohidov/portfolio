@@ -9,7 +9,7 @@ async function start() {
   // Сначала вся страница, потом тяжёлая 3D-библиотека: на медленной сети текст не ждёт
   if (document.readyState !== 'complete') await new Promise(done => addEventListener('load', done, { once: true }));
   const THREE = await import('./lib/three.module.min.js');
-  const picture = new THREE.TextureLoader().loadAsync('img/safario-night.webp');
+  const picture = new THREE.TextureLoader().loadAsync(canvas.dataset.screen);
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
@@ -42,10 +42,16 @@ async function start() {
   const all = new THREE.Group(); all.add(back, phone, fore); scene.add(all);
   const rim = new THREE.DirectionalLight(0xff9a55, 7); rim.position.set(4, 3, -2); scene.add(rim);
 
+  // Тема: в светлой дым пастельный
+  const theme = () => { for (const s of [back, fore]) s.material.uniforms.day.value = document.documentElement.dataset.theme === 'light' ? 1 : 0; };
+  theme(); addEventListener('theme', () => { theme(); renderer.render(scene, camera); });
+
   // Кадр
   const mouse = { x: 0, y: 0 }, look = { x: 0, y: 0 };
   addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
-  let ratio = Math.min(devicePixelRatio, narrow.matches ? 1.5 : 1.75), seen = false, id = 0, last = 0, slow = 0;
+  let ratio = Math.min(devicePixelRatio, narrow.matches ? 1.5 : 1.75), seen = false, id = 0, last = 0, slow = 0, pause = 0, time = 0;
+  // Пока страница едет, сцена стоит: вся видеокарта отдана прокрутке
+  addEventListener('scroll', () => { pause = performance.now() + 160; }, { passive: true });
   const pose = t => {
     look.x += (mouse.x - look.x) * 0.05; look.y += (mouse.y - look.y) * 0.05;
     phone.rotation.set(0.06 + look.y * 0.3, -0.42 + Math.sin(t * 0.45) * 0.09 + look.x * 0.6, 0.13);
@@ -56,9 +62,11 @@ async function start() {
   const tick = ms => {
     // На слабом устройстве снижаем чёткость, чтобы движение осталось плавным
     const gap = ms - last; last = ms;
+    if (ms < pause) { id = seen ? requestAnimationFrame(tick) : 0; return; }
+    time += Math.min(gap, 100) / 1000;
     slow = gap > 26 && gap < 200 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow > 25 && ratio > 0.8) { ratio *= 0.75; slow = 0; size(); }
-    pose(ms / 1000);
+    pose(time);
     id = seen ? requestAnimationFrame(tick) : 0;
   };
   const size = () => {
@@ -105,9 +113,9 @@ async function start() {
 
   function smoke(z, power, w, h) {
     const m = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, power: { value: power } },
+      transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, day: { value: 0 }, power: { value: power } },
       vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec2 u;uniform float t,power;
+      fragmentShader: `varying vec2 u;uniform float t,power,day;
         float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
         float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
         float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<${narrow.matches ? 4 : 5};i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
@@ -117,7 +125,8 @@ async function start() {
           // Сверху ночной фиолетовый, снизу закат
           float k=smoothstep(.78,.2,u.y+(q.x-.5)*.55-(u.x-.5)*.35);
           vec3 c=mix(vec3(.50,.40,.72),mix(vec3(1.12,.48,.46),vec3(1.38,.64,.24),smoothstep(.45,1.,k)),k);
-          gl_FragColor=vec4(c*(.34+1.05*f*f),smoothstep(.3,.8,f)*edge*power);
+          vec3 l=mix(vec3(.74,.66,.93),mix(vec3(1.,.74,.68),vec3(1.,.70,.44),smoothstep(.45,1.,k)),k);
+          gl_FragColor=vec4(mix(c*(.34+1.05*f*f),mix(l,vec3(1.,.98,.96),smoothstep(.35,.85,f)*.75),day),smoothstep(.3,.8,f)*edge*power);
         }`,
     });
     const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); s.position.z = z;
