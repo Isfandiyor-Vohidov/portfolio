@@ -1,0 +1,14 @@
+# Netlify: how long a browser may keep files. Pages, styles and scripts are not listed:
+# they are checked on every visit, so an update is visible at once.
+
+# Fonts never change. If a font is replaced, give the file a new name.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures and the 3D library: one day without asking, then shown at once and refreshed in the background.
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/green/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/js/lib/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
